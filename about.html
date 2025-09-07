@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rolex Sidebar Navigation</title>
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Times New Roman', serif;
+}
+.background{
+position: fixed;
+width: 100%;
+height: 90%;
+transform: translateY(50px);
+}
+
+body {
+  background-color: #f4f4f4;
+  color: #333;
+  flex-direction: scroll;
+}
+.scroll-image-container{
+  max-width: 1950px;
+  max-height: 650px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid #ccc;
+}
+.scroll-image-container img{
+  display: block;
+  width: 1520px;
+  height: auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  background-color: black;
+  color: white;
+  padding: 15px 20px;
+  width: 1600px;
+  position: fixed;
+}
+
+.brand {
+  margin-left: 15px;
+  font-size: 1.5em;
+  letter-spacing: 2px;
+}
+
+.hamburger {
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -250px;
+  height: 100%;
+  width: 250px;
+  background-color: black;
+  color: white;
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar ul {
+  list-style-type: nones;
+  padding-left: 0;
+}
+
+.sidebar ul li {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid gray;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  transition: color 0.2s;
+}
+
+.sidebar ul li a:hover {
+  color: white;
+  text-decoration:underline;
+}
+
+.sidebar.active {
+  left: 0;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  z-index: 500;
+}
+
+.overlay.active {
+  display: block;
+}
+  .button {
+    font-size: 35px;
+    text-decoration: none;
+    background-color: transparent;
+    color: #000;
+    padding: 15px 35px;
+    border: 1px solid #000;
+  }
+
+.footer{
+	bottom: 0px;
+  display: flex;
+  align-items: center;
+  background-color: black;
+  color: white;
+  padding: 15px 20px;
+  width: 1600px;
+  position: fixed;
+}
+style
+  .footer {
+    background-color: #f1f1f1;
+    text-align: center;
+    padding: 10px;
+    margin-right: 200px;
+  }
+
+  .footer img {
+    width: 35px;
+    height: 36px;
+    margin: 0 15px;
+    vertical-align: center;
+  }
+.cta-section {
+  text-align: center;
+  padding: 10px 10px;
+  color: white;
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 5px;
+  color: black;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.cta-btn:hover {
+  background-color: white;
+}
+
+
+</style>
+
+<body>
+  <header>
+    <div class="hamburger" id="hamburger">&#9776;</div>
+    <h1 class="brand">ROLEX</h1>
+
+  </header>
+
+  <nav class="sidebar" id="sidebar">
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="watches.html">Watches</a></li>
+      <li><a href="NW.html">New Watches 2025</a></li>
+      <li><a href="about.html" class="active-link">About Rolex</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <div class="overlay" id="overlay"></div>
+
+<div class="scroll-bar" id="scroll-bar"></div>
+<div class="scroll-image-container">
+   <img src="c:\Users\lawig\Desktop\poke\ABOUT ROLEX.png" alt="Rolex" class="img">
+   <img src="c:\Users\lawig\Desktop\poke\basta.png" alt="Rolex" class="img"> 
+   <img src="c:\Users\lawig\Desktop\poke\ewan history ata.png"   alt="Rolex" class="img">    
+   <a href="C:\Users\lawig\Desktop\poke\WATCHES\about1.html" class="cta-btn">Explore Now</a>
+  
+</div>
+
+<nav class="footer">
+  <a href="https://web.facebook.com/rolex">
+    <img src="C:\Users\lawig\Desktop\poke\facebook-icon.png.png" class="fb" alt="Facebook">
+  </a>
+  <a href="https://www.instagram.com/rolex/">
+    <img src="C:\Users\lawig\Desktop\poke\ig.png" class="ig" alt="Instagram">
+  </a>
+  <a href="https://www.tiktok.com/@rolex">
+    <img src="C:\Users\lawig\Desktop\poke\tiktok.te.webp" class="tiktok" alt="TikTok">
+  </a>
+<p>THIS PROJECT IS FOR SCHOOL PURPOSES ONLY.</p>
+
+</nav>
+</footer>
+
+</nav>
+
+ <script>
+const hamburger = document.getElementById("hamburger");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+hamburger.addEventListener("click", () => {
+  sidebar.classList.toggle("active");
+  overlay.classList.toggle("active");
+});
+
+overlay.addEventListener("click", () => {
+  sidebar.classList.remove("active");
+  overlay.classList.remove("active");
+});
+
+document.querySelector('.lets-more-btn') .addEventListener('click',function() {
+ alert ('Button clicked');
+});
+</script>
+</body>
+</html>

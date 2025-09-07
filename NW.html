@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rolex Sidebar Navigation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Times New Roman', serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      background-color: black;
+      color: white;
+      padding: 15px 20px;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1001;
+    }
+    .brand {
+      margin-left: 15px;
+      font-size: 1.5em;
+      letter-spacing: 2px;
+    }
+    .hamburger {
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -250px;
+      height: 100%;
+      width: 250px;
+      background-color: black;
+      color: white;
+      padding-top: 60px;
+      transition: left 0.3s ease;
+      z-index: 1000;
+    }
+    .sidebar ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    .sidebar ul li {
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid gray;
+    }
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color 0.2s;
+    }
+    .sidebar ul li a:hover {
+      text-decoration: underline;
+    }
+    .sidebar.active {
+      left: 0;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 500;
+    }
+    .overlay.active {
+      display: block;
+    }
+
+    /* Image container */
+    .container {
+      position: relative;
+      display: inline-block;
+      margin: 120px 10px 60px; 
+    }
+    .container img {
+      width: 400px; 
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    /* Button */
+    .button {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 10px;
+      background-color: burlywood;
+      color: black;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 11px;
+      transition: 0.3s;
+    }
+    .button:hover {
+      background-color: black;
+      color: white;
+    }
+
+    /* Jumping text overlay */
+    .text-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      text-shadow: 2px 2px 5px rgb(231, 8, 8);
+      animation: jump 1s infinite;
+    }
+    @keyframes jump {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-20px); }
+    }
+
+    /* Footer */
+    .footer {
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: black;
+      color: white;
+      padding: 15px 20px;
+      width: 100%;
+      position: fixed;
+      left: 0;
+    }
+    .footer img {
+      width: 35px;
+      height: 36px;
+      margin: 0 15px;
+    }
+    .footer p {
+      margin-left: 20px;
+      font-size: 14px;
+    }
+
+    .container::after {
+      content: attr(data-caption);
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      color: black;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+
+      .brand {
+        font-size: 1.2rem;
+      }
+
+      .sidebar {
+        width: 200px;
+      }
+
+      .container img {
+        width: 90%; 
+        max-width: 300px;
+      }
+
+      .button {
+        font-size: 10px;
+        padding: 4px 8px;
+      }
+
+      .footer {
+        padding: 6px;
+        font-size: 0.75rem;
+      }
+    }
+ 
+
+  </style>
+</head>
+<body>
+  
+  <header>
+    <div class="hamburger" id="hamburger">&#9776;</div>
+    <h1 class="brand">ROLEX</h1>
+  </header>
+
+ 
+  <nav class="sidebar" id="sidebar">
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="watches.html" class="active-link">Watches</a></li>
+      <li><a href="NW.html">New Watches 2025</a></li>
+      <li><a href="about.html">About Rolex</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="overlay" id="overlay"></div>
+
+ <div class="container" data-caption="Model 1908">
+  <img src="C:\Users\lawig\Desktop\poke\1908.png" alt="Rolex">
+  <a href="C:\Users\lawig\Desktop\WEBSITE\jessica\ROLEX\1908.html" class="button">Explore Now</a>
+</div>
+
+<div class="container" data-caption="Oyster Perpetual">
+  <img src="C:\Users\lawig\Desktop\poke\oyster perpetual.png" alt="Rolex">
+  <a href="c:\Users\lawig\Desktop\poke\WATCHES\perpetual.html" class="button">Explore Now</a>
+</div>
+
+<div class="container" data-caption="Deep Sea">
+  <img src="C:\Users\lawig\Desktop\poke\deep sea.png" alt="Rolex">
+  <a href="C:\Users\lawig\Desktop\poke\WATCHES\deepdeepsea.html" class="button">Explore Now</a>
+</div>
+
+  <div class="container" data-caption="Land Dweller">
+    <img src="c:\Users\lawig\Desktop\poke\land dweller.png" alt="Rolex">
+    <a href="c:\Users\lawig\Desktop\poke\WATCHES\perpetual.html" class="button">Explore Now</a>
+  </div>
+
+  <div class="container" data-caption="Explorer">
+    <img src="c:\Users\lawig\Desktop\poke\explorer.png" alt="Rolex">
+    <a href="C:\Users\lawig\Desktop\WEBSITE\jessica\ROLEX\explorerNW.html" class="button">Explore Now</a>
+  </div>
+
+  <div class="container" data-caption="GMT Master">
+    <img src="C:\Users\lawig\Desktop\poke\gmt master.png" alt="Rolex">
+    <a href="c:/Users/lawig/Desktop/poke/WATCHES/watches gmt master.html" class="button">Explore Now</a>
+  </div>
+
+  <div class="container" data-caption="Date Just">
+    <img src="C:\Users\lawig\Desktop\poke\date just.png"  alt="Rolex">
+    <a href="C:\Users\lawig\Desktop\WEBSITE\jessica\ROLEX\The Date-just.html" class="button">Explore Now</a>
+  </div>
+
+  <div class="container" data-caption="sea">
+    <img src="C:\Users\lawig\Desktop\poke\sea dweller.png"  alt="Rolex">
+    <a href="C:\Users\lawig\Desktop\poke\WATCHES\yatch.html" class="button">Explore Now</a>
+  </div> 
+
+  <div class="container" data-caption="Day Date">
+    <img src="c:/Users/lawig/Desktop/poke/day date.png"  alt="Rolex">
+    <a href="C:\Users\lawig\Desktop\poke\WATCHES\deepdeepsea.html" class="button">Explore Now</a>
+  </div>   
+  
+
+
+  <nav class="footer">
+    <a href="https://web.facebook.com/rolex">
+      <img src="C:/Users/lawig/Desktop/poke/facebook-icon.png.png" alt="Facebook">
+    </a>
+    <a href="https://www.instagram.com/rolex/">
+      <img src="C:/Users/lawig/Desktop/poke/ig.png" alt="Instagram">
+    </a>
+    <a href="https://www.tiktok.com/@rolex">
+      <img src="C:/Users/lawig/Desktop/poke/tiktok.te.webp" alt="TikTok">
+    </a>
+    <p>THIS PROJECT IS FOR SCHOOL PURPOSES ONLY.</p>
+  </nav>
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+
+    hamburger.addEventListener("click", () => {
+      sidebar.classList.toggle("active");
+      overlay.classList.toggle("active");
+    });
+
+    overlay.addEventListener("click", () => {
+      sidebar.classList.remove("active");
+      overlay.classList.remove("active");
+    });
+  </script>
+</body>
+</html>
